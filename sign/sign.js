@@ -2,6 +2,7 @@
 // What it says comes from sign/messages.json, which is re-checked every minute.
 
 import { SignMusic } from './music.js';
+import { RecordingPlayer, findRecordings } from './recordings.js';
 
 const COLS = 20;
 const ROWS = 4;
@@ -424,7 +425,8 @@ async function load() {
     setTheme(data.theme);
     setLights(data.lights);
     setArrowDirection(data.arrow);
-    music.set(data.music === true, data.musicVolume ?? 0.5);
+    musicSettings = data;
+    applyMusic();
     showGrid(messageToGrid(data.message ?? ''), !firstShow);
     firstShow = false;
   } catch (e) {
@@ -435,11 +437,56 @@ async function load() {
 
 // --- Background music ----------------------------------------------------
 
-const music = new SignMusic();
+// Real recordings in sign/music play if there are any; otherwise the
+// built-in music-box carols play.
+const carols = new SignMusic();
+const recordings = new RecordingPlayer();
 const musicHintEl = document.getElementById('music-hint');
-music.onNeedsGesture = (waiting) => musicHintEl.classList.toggle('show', waiting);
+let musicSettings = {};
+let foundRecordings = [];
+
+function updateMusicHint() {
+  musicHintEl.classList.toggle('show', carols.waitingForGesture || recordings.waitingForGesture);
+}
+carols.onNeedsGesture = updateMusicHint;
+recordings.onNeedsGesture = updateMusicHint;
+
+function applyMusic() {
+  const on = musicSettings.music === true;
+  const volume = musicSettings.musicVolume ?? 0.5;
+  // "songs" in messages.json picks specific files; otherwise use what's in sign/music
+  const tracks = Array.isArray(musicSettings.songs)
+    ? musicSettings.songs.map(name => (name.includes('/') ? name : `music/${encodeURIComponent(name)}`))
+    : foundRecordings;
+  if (on && tracks.length) {
+    carols.set(false);
+    recordings.set(true, volume, tracks);
+  } else {
+    recordings.set(false);
+    carols.set(on, volume);
+  }
+}
+
+async function checkRecordings() {
+  try {
+    const list = await findRecordings();
+    if (list.join('\n') !== foundRecordings.join('\n')) {
+      foundRecordings = list;
+      applyMusic();
+    }
+  } catch (e) {
+    // Keep whatever we had; try again later
+    console.warn('Could not list sign/music:', e);
+  }
+}
+checkRecordings();
+setInterval(checkRecordings, 30 * 60 * 1000);
+
 // Browsers only allow sound after a button press or click
-['keydown', 'pointerdown'].forEach(type => document.addEventListener(type, () => music.unlock()));
+['keydown', 'pointerdown'].forEach(type => document.addEventListener(type, () => {
+  carols.unlock();
+  recordings.unlock();
+}));
 
 buildBulbs();
 buildSnowPile();

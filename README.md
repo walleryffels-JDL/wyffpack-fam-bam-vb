@@ -78,6 +78,7 @@ Edit `sign/messages.json`:
 - **theme** `"christmas"` makes the bulbs red, white and green (always in that order), snow on the arrow and falling snow. Remove the line (or set it to `"none"`) to go back to the plain sign.
 - **music** `true` plays soft Christmas carols (Jingle Bells, Silent Night, Deck the Halls, We Wish You a Merry Christmas) on a gentle music-box sound, in a shuffled loop. TVs only allow sound after a button press, so a "Press OK for music" note shows in the corner until you press **OK** once. Set it to `false` to turn the music off.
 - **musicVolume** goes from `0` (silent) to `1`. `0.5` is quiet background level.
+- **Your own recordings:** upload MP3s into the `sign/music` folder (on github.com: open the folder, then **Add file → Upload files**). When there are recordings there, the sign plays them, shuffled, instead of the music-box carols. Nothing else needs editing; the sign checks the folder every 30 minutes and whenever the page reloads. Delete them all to go back to the carols. To play only certain files, add `"songs": ["first.mp3", "second.mp3"]`.
 
 ## URL options
 
