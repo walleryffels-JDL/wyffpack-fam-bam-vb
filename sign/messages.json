@@ -2,6 +2,8 @@
   "arrow": "right",
   "lights": "blink",
   "theme": "christmas",
+  "music": true,
+  "musicVolume": 0.5,
   "message": {
     "lines": ["{candy}MERRY", "{candy}CHRISTMAS", "{black}FROM THE", "{green}WYFF PACK"]
   }

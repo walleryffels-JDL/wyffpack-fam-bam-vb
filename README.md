@@ -65,6 +65,8 @@ Edit `sign/messages.json`:
   "arrow": "right",
   "lights": "blink",
   "theme": "christmas",
+  "music": true,
+  "musicVolume": 0.5,
   "message": { "lines": ["{candy}MERRY", "{candy}CHRISTMAS", "{black}FROM THE", "{green}WYFF PACK"] }
 }
 ```
@@ -74,6 +76,8 @@ Edit `sign/messages.json`:
 - **arrow** is `right` or `left`.
 - **lights** is `blink` (all flash together), `chase` (running toward the tip), `on` or `off`.
 - **theme** `"christmas"` makes the bulbs red, white and green (always in that order), snow on the arrow and falling snow. Remove the line (or set it to `"none"`) to go back to the plain sign.
+- **music** `true` plays soft Christmas carols (Jingle Bells, Silent Night, Deck the Halls, We Wish You a Merry Christmas) on a gentle music-box sound, in a shuffled loop. TVs only allow sound after a button press, so a "Press OK for music" note shows in the corner until you press **OK** once. Set it to `false` to turn the music off.
+- **musicVolume** goes from `0` (silent) to `1`. `0.5` is quiet background level.
 
 ## URL options
 

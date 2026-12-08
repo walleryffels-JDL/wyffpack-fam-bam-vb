@@ -1,6 +1,8 @@
 // A roadside marquee sign: a lit arrow on top and slide-in letters below.
 // What it says comes from sign/messages.json, which is re-checked every minute.
 
+import { SignMusic } from './music.js';
+
 const COLS = 20;
 const ROWS = 4;
 const POLL_SECONDS = 60;
@@ -422,6 +424,7 @@ async function load() {
     setTheme(data.theme);
     setLights(data.lights);
     setArrowDirection(data.arrow);
+    music.set(data.music === true, data.musicVolume ?? 0.5);
     showGrid(messageToGrid(data.message ?? ''), !firstShow);
     firstShow = false;
   } catch (e) {
@@ -429,6 +432,14 @@ async function load() {
     console.warn('Could not load sign messages:', e);
   }
 }
+
+// --- Background music ----------------------------------------------------
+
+const music = new SignMusic();
+const musicHintEl = document.getElementById('music-hint');
+music.onNeedsGesture = (waiting) => musicHintEl.classList.toggle('show', waiting);
+// Browsers only allow sound after a button press or click
+['keydown', 'pointerdown'].forEach(type => document.addEventListener(type, () => music.unlock()));
 
 buildBulbs();
 buildSnowPile();
