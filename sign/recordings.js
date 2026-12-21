@@ -22,7 +22,8 @@ export async function findRecordings() {
   const items = await res.json();
   return items
     .filter(item => item.type === 'file' && AUDIO_FILE.test(item.name))
-    .map(item => `music/${encodeURIComponent(item.name)}`);
+    // Relative to this file, so pages in other folders find sign/music too
+    .map(item => new URL(`music/${encodeURIComponent(item.name)}`, import.meta.url).href);
 }
 
 export class RecordingPlayer {

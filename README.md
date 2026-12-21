@@ -80,6 +80,24 @@ Edit `sign/messages.json`:
 - **musicVolume** goes from `0` (silent) to `1`. `0.5` is quiet background level.
 - **Your own recordings:** upload MP3s into the `sign/music` folder (on github.com: open the folder, then **Add file → Upload files**). When there are recordings there, the sign plays them, shuffled, instead of the music-box carols. Nothing else needs editing; the sign checks the folder every 30 minutes and whenever the page reloads. Delete them all to go back to the carols. To play only certain files, add `"songs": ["first.mp3", "second.mp3"]`.
 
+## The jingle sign
+
+A third page at **`/jingle/`** (https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/jingle/) shows a red arrow sign with a cream border on posts in the desert, with a saguaro in Christmas lights behind it. It works just like the arrow sign, but its words come from `jingle/messages.json`:
+
+```json
+{
+  "arrow": "left",
+  "lights": "on",
+  "music": true,
+  "musicVolume": 0.5,
+  "message": {
+    "lines": ["ALWAYS JINGLE", "ALL THE WAY.", "NOBODY LIKES A", "HALF-A{red}*{black}SED JINGLER."]
+  }
+}
+```
+
+All the same options work (`arrow`, `lights`, `{red}`/`{green}`/`{black}`/`{candy}`, `music`, `musicVolume`, `songs`). It plays the same recordings from `sign/music`.
+
 ## URL options
 
 These go on the board's address, for example `board.html?volume=0.5`.

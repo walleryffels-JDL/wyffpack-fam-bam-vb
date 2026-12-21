@@ -1,0 +1,9 @@
+{
+  "arrow": "left",
+  "lights": "on",
+  "music": true,
+  "musicVolume": 0.5,
+  "message": {
+    "lines": ["ALWAYS JINGLE", "ALL THE WAY.", "NOBODY LIKES A", "HALF-A{red}*{black}SED JINGLER."]
+  }
+}

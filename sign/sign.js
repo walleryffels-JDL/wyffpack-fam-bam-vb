@@ -1,5 +1,6 @@
 // A roadside marquee sign: a lit arrow on top and slide-in letters below.
-// What it says comes from sign/messages.json, which is re-checked every minute.
+// What it says comes from messages.json next to the page, re-checked every minute.
+// Used by sign/ and jingle/; each page draws its own arrow.
 
 import { SignMusic } from './music.js';
 import { RecordingPlayer, findRecordings } from './recordings.js';
@@ -20,10 +21,12 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 // Globe bulbs in order: down the middle of the rail from the far end toward
 // the arrow, then around the arrowhead (top, tip, bottom).
-const BULBS = [
+// A page with a differently shaped arrow lists its own bulbs in data-bulbs.
+const BULBS = bulbsEl.dataset.bulbs ? JSON.parse(bulbsEl.dataset.bulbs) : [
   [835, 132], [675, 132], [515, 132], [355, 132], [200, 132],
   [84, 52], [10, 132], [84, 212]
 ];
+const BULB_SIZE = Number(bulbsEl.dataset.bulbSize) || 17;
 
 function buildBulbs() {
   BULBS.forEach(([x, y], i) => {
@@ -32,10 +35,11 @@ function buildBulbs() {
     g.setAttribute('class', `bulb phase-${i % 3} tint-${['red', 'white', 'green'][i % 3]}`);
     // Each globe sits in a dark socket ring on the face of the arrow; the lit
     // glass fades in over the unlit glass when the bulb is on
-    g.innerHTML = `<circle class="bulb-halo" cx="${x}" cy="${y}" r="44"/>`
-      + `<circle class="bulb-socket" cx="${x}" cy="${y}" r="21"/>`
-      + `<circle class="bulb-glass" cx="${x}" cy="${y}" r="17"/>`
-      + `<circle class="bulb-lit" cx="${x}" cy="${y}" r="17"/>`;
+    const r = BULB_SIZE;
+    g.innerHTML = `<circle class="bulb-halo" cx="${x}" cy="${y}" r="${r * 2.6}"/>`
+      + `<circle class="bulb-socket" cx="${x}" cy="${y}" r="${r * 1.24}"/>`
+      + `<circle class="bulb-glass" cx="${x}" cy="${y}" r="${r}"/>`
+      + `<circle class="bulb-lit" cx="${x}" cy="${y}" r="${r}"/>`;
     bulbsEl.appendChild(g);
   });
 }
@@ -90,6 +94,7 @@ function smoothPath(points) {
  * arrowhead, where snow sliding off its top has piled up; the far end rounds off.
  */
 function buildSnowPile() {
+  if (!document.getElementById('snow-body')) return; // this page's arrow has no snow
   const rand = seeded(42);
   const RAIL_TOP = 90;
   const WALL = 121;  // just against the back of the arrowhead
@@ -456,7 +461,7 @@ function applyMusic() {
   const volume = musicSettings.musicVolume ?? 0.5;
   // "songs" in messages.json picks specific files; otherwise use what's in sign/music
   const tracks = Array.isArray(musicSettings.songs)
-    ? musicSettings.songs.map(name => (name.includes('/') ? name : `music/${encodeURIComponent(name)}`))
+    ? musicSettings.songs.map(name => (name.includes('/') ? name : new URL(`music/${encodeURIComponent(name)}`, import.meta.url).href))
     : foundRecordings;
   if (on && tracks.length) {
     carols.set(false);

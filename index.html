@@ -51,14 +51,14 @@
 
     .choices {
       display: flex;
-      gap: calc(4 * var(--u));
+      gap: calc(3 * var(--u));
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
     }
 
     .choice {
-      width: min(100%, calc(38 * var(--u)), 520px);
+      width: min(100%, calc(29 * var(--u)), 520px);
       min-width: 240px;
       background: var(--card);
       border: calc(0.3 * var(--u)) solid var(--card-edge);
@@ -161,7 +161,7 @@
       align-items: center;
       justify-content: center;
       font-family: Impact, 'Arial Narrow', sans-serif;
-      font-size: max(11px, calc(1.5 * var(--u)));
+      font-size: max(9px, calc(1.1 * var(--u)));
       font-weight: 700;
       letter-spacing: 0.06em;
       white-space: nowrap;
@@ -171,6 +171,49 @@
 
     .preview-panel .red { color: #C8102E; }
     .preview-panel .green { color: #13803A; }
+
+    /* Mini jingle sign preview */
+    .preview-jingle {
+      background: linear-gradient(180deg, #6F7A8C, #C9BBA6 70%, #B98E62);
+      flex-direction: column;
+      padding: 5% 6% 0;
+      position: relative;
+    }
+
+    .preview-jingle svg {
+      width: 100%;
+      height: auto;
+      margin-bottom: -6%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .preview-jingle .preview-panel {
+      width: 85%;
+      align-self: flex-end;
+      flex: 0 0 auto;
+      height: 52%;
+      background: #FAF8F2;
+      border: calc(0.5 * var(--u)) solid #E2D8C3;
+      border-radius: 0;
+      font-family: 'Arial Narrow', Arial, sans-serif;
+      color: #2A2A2A;
+      font-size: max(9px, calc(1.2 * var(--u)));
+      box-shadow: none;
+    }
+
+    .preview-jingle .posts {
+      display: flex;
+      justify-content: space-around;
+      width: 85%;
+      align-self: flex-end;
+      flex: 1;
+    }
+
+    .preview-jingle .posts span {
+      width: 4%;
+      background: #ECE4D2;
+    }
   </style>
 </head>
 <body>
@@ -199,6 +242,24 @@
       <div class="choice-name">Arrow Sign</div>
       <div class="choice-desc">The roadside sign with the lit arrow, showing one message with slide-in letters</div>
     </a>
+
+    <a class="choice" id="choose-jingle" href="jingle/">
+      <div class="preview preview-jingle" aria-hidden="true">
+        <svg viewBox="0 0 920 260">
+          <path d="M6,130 L150,12 L150,100 L916,100 L916,160 L150,160 L150,248 Z" fill="#ECE4D2" stroke="#ECE4D2" stroke-width="16" stroke-linejoin="round"/>
+          <path d="M6,130 L150,12 L150,100 L916,100 L916,160 L150,160 L150,248 Z" fill="#A3221A"/>
+          <g fill="#FFF8E6">
+            <circle cx="870" cy="130" r="16"/><circle cx="720" cy="130" r="16"/><circle cx="570" cy="130" r="16"/>
+            <circle cx="420" cy="130" r="16"/><circle cx="268" cy="130" r="16"/>
+            <circle cx="116" cy="72" r="16"/><circle cx="48" cy="130" r="16"/><circle cx="116" cy="188" r="16"/>
+          </g>
+        </svg>
+        <div class="preview-panel"><div>ALWAYS JINGLE</div><div>ALL THE WAY.</div></div>
+        <div class="posts"><span></span><span></span></div>
+      </div>
+      <div class="choice-name">Jingle Sign</div>
+      <div class="choice-desc">The red arrow sign in the desert, with a lit-up cactus and a holiday saying</div>
+    </a>
   </div>
 
   <p class="hint" id="countdown" hidden></p>
@@ -219,7 +280,7 @@
       }
     }
 
-    // TV remote: left/right moves between the two choices, OK opens one
+    // TV remote: left/right moves between the choices, OK opens one
     const choices = [...document.querySelectorAll('.choice')];
 
     // Remember the last display picked, and open it again by itself after a
