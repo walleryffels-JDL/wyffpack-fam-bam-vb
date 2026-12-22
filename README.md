@@ -82,21 +82,7 @@ Edit `sign/messages.json`:
 
 ## The jingle sign
 
-A third page at **`/jingle/`** (https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/jingle/) shows a red arrow sign with a cream border on posts in the desert, with a saguaro in Christmas lights behind it. It works just like the arrow sign, but its words come from `jingle/messages.json`:
-
-```json
-{
-  "arrow": "left",
-  "lights": "on",
-  "music": true,
-  "musicVolume": 0.5,
-  "message": {
-    "lines": ["ALWAYS JINGLE", "ALL THE WAY.", "NOBODY LIKES A", "HALF-A{red}*{black}SED JINGLER."]
-  }
-}
-```
-
-All the same options work (`arrow`, `lights`, `{red}`/`{green}`/`{black}`/`{candy}`, `music`, `musicVolume`, `songs`). It plays the same recordings from `sign/music`.
+The third choice on the menu, **Jingle Sign** (https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/sign/?show=jingle), is the same arrow sign with the same music, showing the saying in `sign/jingle.json` instead of `sign/messages.json`. Edit that file to change what it says; all the same options work.
 
 ## URL options
 

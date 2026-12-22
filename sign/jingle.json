@@ -1,6 +1,7 @@
 {
-  "arrow": "left",
-  "lights": "on",
+  "arrow": "right",
+  "lights": "blink",
+  "theme": "christmas",
   "music": true,
   "musicVolume": 0.5,
   "message": {
