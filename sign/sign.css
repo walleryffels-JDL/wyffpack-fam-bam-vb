@@ -12,6 +12,7 @@
   --letter: #111111;
   --letter-red: #D0202E;
   --letter-green: #13803A;
+  --letter-gold: #B8860B;
 }
 
 body {
@@ -205,6 +206,23 @@ body {
   background:
     radial-gradient(ellipse 60% 45% at 50% 52%, rgba(255, 244, 214, 0.16), transparent 70%),
     linear-gradient(180deg, #0E1A33 0%, #22355A 60%, #3D5278 100%);
+}
+
+/* --- New Year theme -------------------------------------------------------- */
+
+/* Gold, white, gold bulbs */
+.theme-newyear .tint-red .bulb-lit,
+.theme-newyear .tint-green .bulb-lit { fill: url(#glass-gold); }
+.theme-newyear .tint-red .bulb-halo,
+.theme-newyear .tint-green .bulb-halo { fill: url(#halo-gold); }
+
+.letter.gold { color: var(--letter-gold); }
+
+/* Midnight sky with a warm glow behind the sign */
+.theme-newyear .scene {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 52%, rgba(255, 220, 140, 0.18), transparent 70%),
+    linear-gradient(180deg, #07061A 0%, #1A1640 55%, #2E2658 100%);
 }
 
 /* "Press OK for music" note, shown until the browser allows sound */

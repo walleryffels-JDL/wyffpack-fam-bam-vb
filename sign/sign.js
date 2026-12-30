@@ -53,13 +53,19 @@ function setArrowDirection(direction = 'right') {
 
 // --- Themes ---------------------------------------------------------------
 
-let snow = null;
+// "christmas": snow and red/white/green bulbs. "newyear": confetti and
+// gold/white bulbs under a midnight sky. Anything else: the plain sign.
+let falling = null;     // the snow or confetti that's running
+let fallingKind = null;
 
 function setTheme(theme) {
-  const christmas = theme === 'christmas';
-  document.body.classList.toggle('theme-christmas', christmas);
-  if (christmas && !snow) snow = startSnow();
-  if (!christmas && snow) { snow.stop(); snow = null; }
+  const kind = theme === 'christmas' || theme === 'newyear' ? theme : null;
+  document.body.classList.toggle('theme-christmas', kind === 'christmas');
+  document.body.classList.toggle('theme-newyear', kind === 'newyear');
+  if (kind === fallingKind) return;
+  if (falling) falling.stop();
+  falling = kind === 'christmas' ? startSnow() : kind === 'newyear' ? startConfetti() : null;
+  fallingKind = kind;
 }
 
 /** Small repeatable random numbers, so the snow pile has the same shape every time. */
@@ -245,6 +251,95 @@ function startSnow() {
   };
 }
 
+/**
+ * Gold, silver and white confetti drifting down and flipping over as it
+ * falls, with a few big, soft pieces close up in front of the sign.
+ */
+function startConfetti() {
+  const back = snowEl.getContext('2d');
+  const front = snowFrontEl.getContext('2d');
+  const COLORS = ['#F5C542', '#E8B931', '#FFE08A', '#D9DDE3', '#FFFFFF', '#C9A227'];
+  let backPieces = [];
+  let frontPieces = [];
+  let running = true;
+  let time = 0;
+
+  function makePiece(isFront) {
+    const z = isFront ? 1 : Math.pow(Math.random(), 1.4);
+    const size = isFront ? 16 + Math.random() * 12 : 3 + z * 8;
+    return {
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      z,
+      w: size,
+      h: size * (0.4 + Math.random() * 0.3),
+      fall: isFront ? 1.2 + Math.random() * 0.8 : 0.35 + z * 0.9 + Math.random() * 0.2,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.06,
+      flip: Math.random() * Math.PI * 2,
+      flipSpeed: 0.03 + Math.random() * 0.06,
+      sway: Math.random() * Math.PI * 2,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      alpha: isFront ? 0.35 : 0.45 + z * 0.5
+    };
+  }
+
+  function resize() {
+    for (const c of [snowEl, snowFrontEl]) {
+      c.width = innerWidth;
+      c.height = innerHeight;
+    }
+    backPieces = Array.from({ length: Math.round(innerWidth / 16) }, () => makePiece(false));
+    frontPieces = Array.from({ length: Math.round(innerWidth / 240) }, () => makePiece(true));
+  }
+
+  function draw(ctx, pieces, breeze, blur) {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.filter = blur ? 'blur(3px)' : 'none';
+    for (const p of pieces) {
+      p.y += p.fall;
+      p.sway += 0.01;
+      p.x += breeze * (0.3 + p.z) + Math.sin(p.sway) * 0.4;
+      p.angle += p.spin;
+      p.flip += p.flipSpeed;
+      if (p.y > innerHeight + p.w) Object.assign(p, makePiece(pieces === frontPieces), { y: -p.w });
+      if (p.x > innerWidth + p.w) p.x = -p.w;
+      if (p.x < -p.w) p.x = innerWidth + p.w;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      // Flipping over: the piece narrows to an edge and widens again
+      ctx.scale(1, Math.cos(p.flip));
+      ctx.globalAlpha = p.alpha * (0.6 + 0.4 * Math.abs(Math.cos(p.flip)));
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    }
+    ctx.filter = 'none';
+  }
+
+  function frame() {
+    if (!running) return;
+    time += 1;
+    const breeze = 0.15 + Math.sin(time / 900) * 0.25;
+    draw(back, backPieces, breeze, false);
+    draw(front, frontPieces, breeze, true);
+    requestAnimationFrame(frame);
+  }
+
+  resize();
+  addEventListener('resize', resize);
+  requestAnimationFrame(frame);
+  return {
+    stop() {
+      running = false;
+      removeEventListener('resize', resize);
+      back.clearRect(0, 0, snowEl.width, snowEl.height);
+      front.clearRect(0, 0, snowFrontEl.width, snowFrontEl.height);
+    }
+  };
+}
+
 // --- Letters ---------------------------------------------------------------
 
 const slots = [];
@@ -291,7 +386,7 @@ const BLANK = { ch: ' ', color: 'black' };
  */
 function lineToCells(line, state) {
   const cells = [];
-  const re = /\{(black|red|green|candy)\}|([\s\S])/gi;
+  const re = /\{(black|red|green|gold|candy)\}|([\s\S])/gi;
   let m;
   while ((m = re.exec(line))) {
     if (m[1]) {
@@ -373,6 +468,7 @@ function setLetter(el, cell) {
   el.textContent = cell.ch === ' ' ? '' : cell.ch;
   el.classList.toggle('red', cell.color === 'red');
   el.classList.toggle('green', cell.color === 'green');
+  el.classList.toggle('gold', cell.color === 'gold');
 }
 
 /** Pull the old letters off, then slide the new ones in, left to right. */

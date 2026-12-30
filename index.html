@@ -172,19 +172,44 @@
     .preview-panel .red { color: #C8102E; }
     .preview-panel .green { color: #13803A; }
 
+
+    .view[hidden] { display: none; }
+
+    .view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: calc(3 * var(--u));
+      width: 100%;
+    }
+
+    h2 {
+      font-size: max(18px, calc(2.4 * var(--u)));
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    /* Two big choices on the main menu, three smaller ones in the sign menu */
+    #main-menu .choice { width: min(100%, calc(38 * var(--u)), 560px); }
+
+    .preview-panel .gold { color: #B8860B; }
   </style>
 </head>
 <body>
   <h1>WYFF PACK</h1>
 
-  <div class="choices">
-    <a class="choice" id="choose-board" href="board.html">
-      <div class="preview preview-board" id="mini-board" aria-hidden="true"></div>
-      <div class="choice-name">Flip Board</div>
-      <div class="choice-desc">The Vestaboard-style split-flap board, cycling through the family messages</div>
-    </a>
+  <!-- Main menu: the flip board, or the arrow sign (which has its own menu) -->
+  <section class="view" id="main-menu">
+    <div class="choices">
+      <a class="choice" id="choose-board" href="board.html" data-name="Flip Board">
+        <div class="preview preview-board" id="mini-board" aria-hidden="true"></div>
+        <div class="choice-name">Flip Board</div>
+        <div class="choice-desc">The Vestaboard-style split-flap board, cycling through the family messages</div>
+      </a>
 
-    <a class="choice" id="choose-sign" href="sign/">
+    <a class="choice" id="choose-sign" href="#signs" data-name="Arrow Sign">
       <div class="preview preview-sign" aria-hidden="true">
         <svg viewBox="-50 -20 970 300" style="transform: scaleX(-1)">
           <rect x="118" y="90" width="802" height="85" fill="#111"/>
@@ -198,10 +223,33 @@
         <div class="preview-panel"><div><span class="red">MERRY</span> <span class="green">CHRISTMAS</span></div><div>FROM THE WYFF PACK</div></div>
       </div>
       <div class="choice-name">Arrow Sign</div>
-      <div class="choice-desc">The roadside sign with the lit arrow, showing one message with slide-in letters</div>
+      <div class="choice-desc">The roadside sign with the lit arrow and Mom's piano music. Pick a saying next</div>
+    </a>
+    </div>
+  </section>
+
+  <!-- Arrow sign menu: the different sayings -->
+  <section class="view" id="sign-menu" hidden>
+    <h2>ARROW SIGN</h2>
+    <div class="choices">
+    <a class="choice" id="sign-christmas" href="sign/" data-name="Arrow Sign: Merry Christmas">
+      <div class="preview preview-sign" aria-hidden="true">
+        <svg viewBox="-50 -20 970 300" style="transform: scaleX(-1)">
+          <rect x="118" y="90" width="802" height="85" fill="#111"/>
+          <polygon points="124,-14 124,278 -44,132" fill="#111"/>
+          <g fill="#FFF8DC">
+            <circle cx="835" cy="132" r="17"/><circle cx="675" cy="132" r="17"/><circle cx="515" cy="132" r="17"/>
+            <circle cx="355" cy="132" r="17"/><circle cx="200" cy="132" r="17"/>
+            <circle cx="84" cy="52" r="17"/><circle cx="84" cy="212" r="17"/><circle cx="10" cy="132" r="17"/>
+          </g>
+        </svg>
+        <div class="preview-panel"><div><span class="red">MERRY</span> <span class="green">CHRISTMAS</span></div><div>FROM THE WYFF PACK</div></div>
+      </div>
+      <div class="choice-name">Merry Christmas</div>
+      <div class="choice-desc">Merry Christmas from the Wyff Pack</div>
     </a>
 
-    <a class="choice" id="choose-jingle" href="sign/?show=jingle">
+    <a class="choice" id="sign-jingle" href="sign/?show=jingle" data-name="Arrow Sign: Jingle">
       <div class="preview preview-sign" aria-hidden="true">
         <svg viewBox="-50 -20 970 300" style="transform: scaleX(-1)">
           <rect x="118" y="90" width="802" height="85" fill="#111"/>
@@ -214,13 +262,31 @@
         </svg>
         <div class="preview-panel"><div>ALWAYS JINGLE</div><div>ALL THE WAY.</div></div>
       </div>
-      <div class="choice-name">Jingle Sign</div>
-      <div class="choice-desc">The same arrow sign, with the jingle saying</div>
+      <div class="choice-name">Jingle</div>
+      <div class="choice-desc">Always jingle all the way</div>
     </a>
-  </div>
+
+    <a class="choice" id="sign-newyear" href="sign/?show=newyear" data-name="Arrow Sign: New Year">
+      <div class="preview preview-sign" aria-hidden="true" style="background: linear-gradient(180deg, #0B0A24, #2A2350)">
+        <svg viewBox="-50 -20 970 300" style="transform: scaleX(-1)">
+          <rect x="118" y="90" width="802" height="85" fill="#111"/>
+          <polygon points="124,-14 124,278 -44,132" fill="#111"/>
+          <g fill="#FFD978">
+            <circle cx="835" cy="132" r="17"/><circle cx="675" cy="132" r="17"/><circle cx="515" cy="132" r="17"/>
+            <circle cx="355" cy="132" r="17"/><circle cx="200" cy="132" r="17"/>
+            <circle cx="84" cy="52" r="17"/><circle cx="84" cy="212" r="17"/><circle cx="10" cy="132" r="17"/>
+          </g>
+        </svg>
+        <div class="preview-panel"><div><span class="gold">HAPPY 2027!</span></div><div>MY RESOLUTION IS</div><div>3840 X 2160</div></div>
+      </div>
+      <div class="choice-name">New Year</div>
+      <div class="choice-desc">A New Year's resolution, from the TV</div>
+    </a>
+    </div>
+  </section>
 
   <p class="hint" id="countdown" hidden></p>
-  <p class="hint">Use the arrows on the remote to pick, then press OK. Press Back to return here.</p>
+  <p class="hint" id="nav-hint"></p>
 
   <script>
     // Mini board preview
@@ -237,8 +303,10 @@
       }
     }
 
-    // TV remote: left/right moves between the choices, OK opens one
-    const choices = [...document.querySelectorAll('.choice')];
+    const mainMenu = document.getElementById('main-menu');
+    const signMenu = document.getElementById('sign-menu');
+    const navHint = document.getElementById('nav-hint');
+    const visibleChoices = () => [...document.querySelectorAll('.view:not([hidden]) .choice')];
 
     // Remember the last display picked, and open it again by itself after a
     // few seconds when the TV comes back on. Pressing anything cancels that.
@@ -246,13 +314,42 @@
     const countdownEl = document.getElementById('countdown');
     let countdownTimer = null;
 
+    // Saved choices from before the arrow sign had its own menu
+    const RENAMED = { 'choose-sign': 'sign-christmas', 'choose-jingle': 'sign-jingle' };
+
     function getLastChoice() {
-      try { return localStorage.getItem('lastDisplay'); } catch (e) { return null; }
+      let id = null;
+      try { id = localStorage.getItem('lastDisplay'); } catch (e) { /* no storage */ }
+      id = RENAMED[id] || id;
+      return id && document.getElementById(id) ? id : null;
     }
 
-    choices.forEach(choice => choice.addEventListener('click', () => {
+    document.querySelectorAll('.choice').forEach(choice => choice.addEventListener('click', () => {
+      if (choice.id === 'choose-sign') return; // only opens the sign menu
       try { localStorage.setItem('lastDisplay', choice.id); } catch (e) { /* not saved; that's fine */ }
     }));
+
+    // The sign menu is "#signs" in the address, so the remote's Back button
+    // goes from it back to the main menu.
+    let inSignMenu = false;
+    function showView() {
+      const signs = location.hash === '#signs';
+      const leavingSignMenu = inSignMenu && !signs;
+      inSignMenu = signs;
+      mainMenu.hidden = signs;
+      signMenu.hidden = !signs;
+      navHint.textContent = signs
+        ? 'Pick a saying, then press OK. Press Back for the main menu.'
+        : 'Use the arrows on the remote to pick, then press OK. Press Back to return here.';
+      const last = document.getElementById(getLastChoice() || '');
+      const choices = visibleChoices();
+      let target = choices[0];
+      if (last && choices.includes(last)) target = last;
+      else if (leavingSignMenu || (!signs && last && last.id.startsWith('sign-'))) target = document.getElementById('choose-sign');
+      target.focus();
+    }
+    window.addEventListener('hashchange', () => { cancelCountdown(); showView(); });
+    showView();
 
     function cancelCountdown() {
       clearInterval(countdownTimer);
@@ -261,15 +358,14 @@
     }
 
     function startCountdown(choice) {
-      const name = choice.querySelector('.choice-name').textContent;
       let left = AUTO_OPEN_SECONDS;
       const tick = () => {
         if (left <= 0) {
           cancelCountdown();
-          choice.click();
+          location.href = choice.href;
           return;
         }
-        countdownEl.textContent = `Opening ${name} in ${left}… press any button to stay here`;
+        countdownEl.textContent = `Opening ${choice.dataset.name} in ${left}… press any button to stay here`;
         left--;
       };
       countdownEl.hidden = false;
@@ -277,20 +373,27 @@
       countdownTimer = setInterval(tick, 1000);
     }
 
-    const last = choices.find(c => c.id === getLastChoice());
-    (last || choices[0]).focus();
-
     // Only on a fresh load (TV turned on, page opened), not when coming back with Back
     const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
-    if (last && (!nav || nav.type !== 'back_forward')) startCountdown(last);
+    const lastId = getLastChoice();
+    if (lastId && !location.hash && (!nav || nav.type !== 'back_forward')) {
+      startCountdown(document.getElementById(lastId));
+    }
     window.addEventListener('pageshow', (e) => { if (e.persisted) cancelCountdown(); });
     document.addEventListener('pointerdown', cancelCountdown);
 
     document.addEventListener('keydown', (e) => {
-      if (countdownTimer && e.key !== 'Enter') {
+      if (countdownTimer) {
         cancelCountdown();
+        // OK during the countdown opens what it was counting down to
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          location.href = document.getElementById(lastId).href;
+          return;
+        }
       }
 
+      const choices = visibleChoices();
       const i = choices.indexOf(document.activeElement);
       if (['ArrowRight', 'ArrowDown'].includes(e.key)) {
         e.preventDefault();
@@ -300,6 +403,9 @@
         choices[(i - 1 + choices.length) % choices.length].focus();
       } else if (e.key === 'Enter' && i === -1) {
         choices[0].focus();
+      } else if ((e.key === 'Escape' || e.key === 'Backspace') && location.hash === '#signs') {
+        e.preventDefault();
+        history.back();
       }
     });
   </script>

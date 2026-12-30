@@ -80,9 +80,17 @@ Edit `sign/messages.json`:
 - **musicVolume** goes from `0` (silent) to `1`. `0.5` is quiet background level.
 - **Your own recordings:** upload MP3s into the `sign/music` folder (on github.com: open the folder, then **Add file → Upload files**). When there are recordings there, the sign plays them, shuffled, instead of the music-box carols. Nothing else needs editing; the sign checks the folder every 30 minutes and whenever the page reloads. Delete them all to go back to the carols. To play only certain files, add `"songs": ["first.mp3", "second.mp3"]`.
 
-## The jingle sign
+## More sayings for the arrow sign
 
-The third choice on the menu, **Jingle Sign** (https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/sign/?show=jingle), is the same arrow sign with the same music, showing the saying in `sign/jingle.json` instead of `sign/messages.json`. Edit that file to change what it says; all the same options work.
+On the menu, **Arrow Sign** opens a second menu with each version of the sign. They all look the same and play the same music; each one shows its own file:
+
+| Menu choice | File | Link |
+|---|---|---|
+| Merry Christmas | `sign/messages.json` | https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/sign/ |
+| Jingle | `sign/jingle.json` | https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/sign/?show=jingle |
+| New Year | `sign/newyear.json` | https://walleryffels-jdl.github.io/wyffpack-fam-bam-vb/sign/?show=newyear |
+
+Edit a file to change what that version says. All the same options work. `"theme": "newyear"` gives gold and white bulbs, a midnight sky and falling confetti, and `{gold}` makes gold letters.
 
 ## URL options
 
